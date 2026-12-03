@@ -302,6 +302,7 @@
     transition:background .15s ease,color .15s ease,border-color .15s ease;
   }
   .lang-btn:active{transform:scale(.97)}
+  .lang-btn[disabled]{opacity:.65;cursor:default}
   .lang-btn:focus-visible{outline:3px solid var(--gold-2);outline-offset:2px}
   .lang-btn.is-active{
     background:linear-gradient(135deg, var(--navy-2), var(--navy) 60%, var(--navy-deep));
@@ -644,7 +645,13 @@
   }
   if (intro && introVideo) {
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion) {
+    /* 言語切り替えの再読み込み直後は、動画を出さず名刺をすぐ表示する */
+    var langReload = false;
+    try {
+      langReload = sessionStorage.getItem('cardLangReload') === '1';
+      if (langReload) sessionStorage.removeItem('cardLangReload');
+    } catch(e){}
+    if (reduceMotion || langReload) {
       finishIntro();
     } else {
       document.body.classList.add('intro-lock');
@@ -730,7 +737,9 @@
 })();
 </script>
 <script>
-/* ---------- 多言語切り替え（Google翻訳ウィジェット） ---------- */
+/* ---------- 多言語切り替え（googtransクッキー＋再読み込み方式） ---------- */
+/* ボタンを押したら対象言語の googtrans クッキーを設定してページを再読み込みする。
+   読み込み時にGoogle翻訳ウィジェットがクッキーを読んで翻訳を適用するので確実に切り替わる。 */
 window.googleTranslateElementInit = function(){
   new google.translate.TranslateElement({
     pageLanguage: 'ja',
@@ -741,29 +750,52 @@ window.googleTranslateElementInit = function(){
 (function(){
   var langBtns = document.querySelectorAll('.lang-btn');
   if (!langBtns.length) return;
-  function applyLang(lang){
-    var sel = document.querySelector('select.goog-te-combo');
-    if (!sel) return false;
-    sel.value = lang;
-    var ev;
-    try { ev = new Event('change', { bubbles: true }); }
-    catch(e) { ev = document.createEvent('HTMLEvents'); ev.initEvent('change', true, false); }
-    sel.dispatchEvent(ev);
-    return true;
+
+  function readGoogTrans(){
+    var m = document.cookie.match(/(?:^|;\s*)googtrans=([^;]*)/);
+    if (!m) return '';
+    try { return decodeURIComponent(m[1]); } catch(e){ return m[1]; }
   }
+  function writeGoogTrans(value, remove){
+    var exp = remove ? '; expires=Thu, 01 Jan 1970 00:00:00 GMT' : '; max-age=31536000';
+    document.cookie = 'googtrans=' + value + '; path=/' + exp;
+    /* 親ドメイン側に残っている場合にも届くよう、ドメイン指定でも書き込む */
+    var parts = location.hostname.split('.');
+    if (parts.length >= 2) {
+      document.cookie = 'googtrans=' + value + '; path=/' + exp + '; domain=.' + parts.slice(-2).join('.');
+    }
+  }
+  function currentLang(){
+    var v = readGoogTrans(); /* 例: /ja/en */
+    var p = v.split('/');
+    var target = (p.length >= 3 && p[2]) ? p[2] : '';
+    return target || 'ja';
+  }
+
+  /* 再読み込み後：クッキーから現在の言語を復元し、ボタンをアクティブ表示にする */
+  var cur = currentLang();
+  Array.prototype.forEach.call(langBtns, function(b){
+    b.classList.toggle('is-active', b.getAttribute('data-lang') === cur);
+  });
+  document.documentElement.lang = (cur === 'zh-CN') ? 'zh-Hans' : cur;
+
   Array.prototype.forEach.call(langBtns, function(btn){
     btn.addEventListener('click', function(){
       var lang = btn.getAttribute('data-lang');
-      Array.prototype.forEach.call(langBtns, function(b){
-        b.classList.toggle('is-active', b === btn);
-      });
-      document.documentElement.lang = (lang === 'zh-CN') ? 'zh-Hans' : lang;
-      /* ウィジェットの読み込み完了を待ってから切り替える */
-      var tries = 0;
-      (function attempt(){
-        if (applyLang(lang)) return;
-        if (++tries < 40) setTimeout(attempt, 250);
-      })();
+      if (lang === currentLang()) return;
+      /* 押した瞬間のフィードバック */
+      Array.prototype.forEach.call(langBtns, function(b){ b.disabled = true; });
+      btn.classList.add('is-active');
+      btn.textContent = '翻訳中…';
+      /* 対象言語のクッキーを設定（日本語に戻すときはクッキーを削除） */
+      if (lang === 'ja') {
+        writeGoogTrans('', true);
+      } else {
+        writeGoogTrans('/ja/' + lang, false);
+      }
+      /* 再読み込み直後はオープニング動画を出さず、名刺をすぐ表示するための目印 */
+      try { sessionStorage.setItem('cardLangReload', '1'); } catch(e){}
+      setTimeout(function(){ location.reload(); }, 350);
     });
   });
 })();
