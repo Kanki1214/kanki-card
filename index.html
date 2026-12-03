@@ -288,6 +288,32 @@
   footer .thanks{font-family:var(--serif);font-size:16.5px;letter-spacing:.12em;margin:0}
   footer .small{margin:8px 0 0;font-size:12px;color:var(--ink-3);line-height:1.9;letter-spacing:.08em}
 
+  /* ---------- Language switcher ---------- */
+  .lang-bar{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+    padding:16px 2px 14px;
+  }
+  .lang-btn{
+    appearance:none;cursor:pointer;font-family:inherit;
+    border:1px solid var(--gold-pale);background:var(--card);color:var(--ink-2);
+    font-size:13px;font-weight:700;letter-spacing:.05em;line-height:1;
+    padding:10px 16px;border-radius:999px;min-height:44px;
+    box-shadow:var(--shadow-sm);
+    transition:background .15s ease,color .15s ease,border-color .15s ease;
+  }
+  .lang-btn:active{transform:scale(.97)}
+  .lang-btn:focus-visible{outline:3px solid var(--gold-2);outline-offset:2px}
+  .lang-btn.is-active{
+    background:linear-gradient(135deg, var(--navy-2), var(--navy) 60%, var(--navy-deep));
+    color:#f4ecd9;border-color:var(--navy);
+  }
+  /* Google翻訳の標準バナー・ガジェットを隠す */
+  .goog-te-banner-frame.skiptranslate{display:none !important}
+  body{top:0 !important}
+  #goog-gt-tt,.goog-te-balloon-frame{display:none !important}
+  .goog-te-gadget-icon{display:none !important}
+  .goog-text-highlight{background:none !important;box-shadow:none !important}
+
   /* ---------- Opening movie ---------- */
   .intro{
     position:fixed;inset:0;z-index:1000;background:#0d1a38;
@@ -354,6 +380,15 @@
 </div>
 
 <div class="wrap">
+
+  <!-- Language switcher -->
+  <div class="lang-bar notranslate" translate="no" role="group" aria-label="言語切り替え / Language">
+    <button type="button" class="lang-btn is-active" data-lang="ja">日本語</button>
+    <button type="button" class="lang-btn" data-lang="en">English</button>
+    <button type="button" class="lang-btn" data-lang="ko">한국어</button>
+    <button type="button" class="lang-btn" data-lang="zh-CN">中文</button>
+  </div>
+  <div id="google_translate_element" style="display:none" aria-hidden="true"></div>
 
   <!-- Hero -->
   <header class="hero">
@@ -694,5 +729,45 @@
   });
 })();
 </script>
+<script>
+/* ---------- 多言語切り替え（Google翻訳ウィジェット） ---------- */
+window.googleTranslateElementInit = function(){
+  new google.translate.TranslateElement({
+    pageLanguage: 'ja',
+    includedLanguages: 'en,ko,zh-CN,ja',
+    autoDisplay: false
+  }, 'google_translate_element');
+};
+(function(){
+  var langBtns = document.querySelectorAll('.lang-btn');
+  if (!langBtns.length) return;
+  function applyLang(lang){
+    var sel = document.querySelector('select.goog-te-combo');
+    if (!sel) return false;
+    sel.value = lang;
+    var ev;
+    try { ev = new Event('change', { bubbles: true }); }
+    catch(e) { ev = document.createEvent('HTMLEvents'); ev.initEvent('change', true, false); }
+    sel.dispatchEvent(ev);
+    return true;
+  }
+  Array.prototype.forEach.call(langBtns, function(btn){
+    btn.addEventListener('click', function(){
+      var lang = btn.getAttribute('data-lang');
+      Array.prototype.forEach.call(langBtns, function(b){
+        b.classList.toggle('is-active', b === btn);
+      });
+      document.documentElement.lang = (lang === 'zh-CN') ? 'zh-Hans' : lang;
+      /* ウィジェットの読み込み完了を待ってから切り替える */
+      var tries = 0;
+      (function attempt(){
+        if (applyLang(lang)) return;
+        if (++tries < 40) setTimeout(attempt, 250);
+      })();
+    });
+  });
+})();
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
