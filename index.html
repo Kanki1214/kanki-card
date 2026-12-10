@@ -199,6 +199,26 @@
   .dragon-btn:active{transform:scale(.98)}
   .dragon-btn .arr{font-size:17px;line-height:1}
 
+  /* ---------- Web design request ---------- */
+  .web-card{padding:24px 22px;text-align:center;position:relative;overflow:hidden}
+  .web-card::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,transparent,var(--gold-2),var(--gold),var(--gold-2),transparent);
+  }
+  .web-lead{margin:0;font-family:var(--serif);font-size:18.5px;font-weight:700;letter-spacing:.07em;line-height:1.7}
+  .web-text{margin:8px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.9}
+  .web-btn{
+    display:inline-flex;align-items:center;gap:10px;margin-top:16px;
+    background:linear-gradient(135deg,#14c45e,var(--line-green) 60%,#078539);
+    color:#ffffff;text-decoration:none;font-weight:800;font-size:15px;letter-spacing:.05em;
+    padding:13px 26px;border-radius:999px;min-height:50px;
+    box-shadow:0 8px 20px rgba(10,155,77,.28);
+  }
+  .web-btn:active{transform:scale(.98)}
+  .web-btn svg{width:21px;height:21px;flex:0 0 auto}
+  .web-btn .arr{font-size:17px;line-height:1}
+  .web-btn:focus-visible{outline:3px solid var(--gold-2);outline-offset:2px}
+
   /* ---------- Activity / link rows ---------- */
   .rows{display:grid;gap:10px}
   .row{
@@ -418,21 +438,6 @@
     <p class="hero-msg">出会ってくださって、ありがとうございます。<br><strong>幸運と笑顔の輪</strong>が、ここから広がりますように。</p>
   </header>
 
-  <!-- Dragon feature -->
-  <section aria-labelledby="dragon-h">
-    <div class="dragon-panel">
-      <p class="dragon-kicker">― DRAGON ―</p>
-      <div class="dragon-logo">
-        <img src="assets/dragon.jpg" alt="DRAGON SQUARE のロゴ" />
-      </div>
-      <h2 class="dragon-title" id="dragon-h">龍とともに、幸運を運ぶ</h2>
-      <p class="dragon-text">ドラゴンマイスターとして、龍のエネルギーとともに人と人をつなぎ、幸運と笑顔の輪を広げる活動をしています。</p>
-      <a class="dragon-btn" href="https://lin.ee/YqDlmrG" target="_blank" rel="noopener">
-        ドラゴンマイスターの公式LINE<span class="arr" aria-hidden="true">›</span>
-      </a>
-    </div>
-  </section>
-
   <!-- Profile -->
   <section aria-labelledby="profile-h">
     <div class="sec-head"><span class="dia" aria-hidden="true">◆</span><h2 id="profile-h">プロフィール</h2><span class="eng">Profile</span></div>
@@ -443,6 +448,52 @@
       <p class="last">ご縁は、人生に訪れる大切な贈りもの。<br>あなたとの出会いが、新しい幸せの始まりとなりますように。<br>たくさんの祝福が、あなたに届きますように。</p>
       <div class="profile-sign"><span>どうぞお気軽につながってください</span><b>神吉弘子</b></div>
     </div>
+  </section>
+
+  <!-- Connect -->
+  <section aria-labelledby="connect-h">
+    <div class="sec-head"><span class="dia" aria-hidden="true">◆</span><h2 id="connect-h">つながる</h2><span class="eng">Connect</span></div>
+    <div class="rows">
+      <a class="row" href="https://line.me/R/ti/p/~hello-namisan" target="_blank" rel="noopener">
+        <span class="ico green" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.48 3 2 6.64 2 11.13c0 4.02 3.55 7.38 8.33 7.97.32.07.76.22.88.5.1.24.06.62.03.87l-.14.85c-.04.26-.21 1.02.9.56 1.1-.47 5.95-3.51 8.12-6 1.5-1.73 2.2-3.48 2.2-5.42C22 6.64 17.52 3 12 3Z"/></svg>
+        </span>
+        <span class="row-main">
+          <span class="label">LINEで友だち追加</span>
+          <span class="sub">タップすると友だち追加画面が開きます ・ ID：hello-namisan</span>
+        </span>
+        <span class="arr" aria-hidden="true">›</span>
+      </a>
+
+      <a class="row" href="https://lin.ee/ZKnjLsz" target="_blank" rel="noopener">
+        <span class="ico green" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+        </span>
+        <span class="row-main">
+          <span class="label">公式LINE</span>
+          <span class="sub">お知らせ・ご案内はこちらから</span>
+        </span>
+        <span class="tag-open">おすすめ</span>
+        <span class="arr" aria-hidden="true">›</span>
+      </a>
+
+      <a class="row" href="https://www.instagram.com/smilekanki__soulworks" target="_blank" rel="noopener">
+        <span class="ico navy" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span class="row-main">
+          <span class="label">Instagram</span>
+          <span class="sub">@smilekanki__soulworks ・ 日々の活動を発信中</span>
+        </span>
+        <span class="arr" aria-hidden="true">›</span>
+      </a>
+    </div>
+
+    <div class="id-row">
+      <span class="id-text">LINE ID：<b>hello-namisan</b><br>LINEの「ID検索」からも追加できます</span>
+      <button class="copy-btn" id="copyBtn" type="button">IDをコピー</button>
+    </div>
+    <p class="toast" id="copyToast" role="status">✓ LINE ID「hello-namisan」をコピーしました</p>
   </section>
 
   <!-- Activities -->
@@ -526,50 +577,32 @@
     </div>
   </section>
 
-  <!-- Connect -->
-  <section aria-labelledby="connect-h">
-    <div class="sec-head"><span class="dia" aria-hidden="true">◆</span><h2 id="connect-h">つながる</h2><span class="eng">Connect</span></div>
-    <div class="rows">
-      <a class="row" href="https://line.me/R/ti/p/~hello-namisan" target="_blank" rel="noopener">
-        <span class="ico green" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.48 3 2 6.64 2 11.13c0 4.02 3.55 7.38 8.33 7.97.32.07.76.22.88.5.1.24.06.62.03.87l-.14.85c-.04.26-.21 1.02.9.56 1.1-.47 5.95-3.51 8.12-6 1.5-1.73 2.2-3.48 2.2-5.42C22 6.64 17.52 3 12 3Z"/></svg>
-        </span>
-        <span class="row-main">
-          <span class="label">LINEで友だち追加</span>
-          <span class="sub">タップすると友だち追加画面が開きます ・ ID：hello-namisan</span>
-        </span>
-        <span class="arr" aria-hidden="true">›</span>
-      </a>
-
-      <a class="row" href="https://lin.ee/ZKnjLsz" target="_blank" rel="noopener">
-        <span class="ico green" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
-        </span>
-        <span class="row-main">
-          <span class="label">公式LINE</span>
-          <span class="sub">お知らせ・ご案内はこちらから</span>
-        </span>
-        <span class="tag-open">おすすめ</span>
-        <span class="arr" aria-hidden="true">›</span>
-      </a>
-
-      <a class="row" href="https://www.instagram.com/smilekanki__soulworks" target="_blank" rel="noopener">
-        <span class="ico navy" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
-        </span>
-        <span class="row-main">
-          <span class="label">Instagram</span>
-          <span class="sub">@smilekanki__soulworks ・ 日々の活動を発信中</span>
-        </span>
-        <span class="arr" aria-hidden="true">›</span>
+  <!-- Dragon feature -->
+  <section aria-labelledby="dragon-h">
+    <div class="dragon-panel">
+      <p class="dragon-kicker">― DRAGON ―</p>
+      <div class="dragon-logo">
+        <img src="assets/dragon.jpg" alt="DRAGON SQUARE のロゴ" />
+      </div>
+      <h2 class="dragon-title" id="dragon-h">龍とともに、幸運を運ぶ</h2>
+      <p class="dragon-text">ドラゴンマイスターとして、龍のエネルギーとともに人と人をつなぎ、幸運と笑顔の輪を広げる活動をしています。</p>
+      <a class="dragon-btn" href="https://lin.ee/YqDlmrG" target="_blank" rel="noopener">
+        ドラゴンマイスターの公式LINE<span class="arr" aria-hidden="true">›</span>
       </a>
     </div>
+  </section>
 
-    <div class="id-row">
-      <span class="id-text">LINE ID：<b>hello-namisan</b><br>LINEの「ID検索」からも追加できます</span>
-      <button class="copy-btn" id="copyBtn" type="button">IDをコピー</button>
+  <!-- Web design request -->
+  <section aria-labelledby="web-h">
+    <div class="sec-head"><span class="dia" aria-hidden="true">◆</span><h2 id="web-h">制作のご依頼</h2><span class="eng">Web Design</span></div>
+    <div class="card web-card">
+      <p class="web-lead">LP、HP制作のご依頼はこちら</p>
+      <p class="web-text">ホームページやLPの制作は、個人LINEからお気軽にご相談ください。</p>
+      <a class="web-btn" href="https://line.me/R/ti/p/~hello-namisan" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.64 2 11.13c0 4.02 3.55 7.38 8.33 7.97.32.07.76.22.88.5.1.24.06.62.03.87l-.14.85c-.04.26-.21 1.02.9.56 1.1-.47 5.95-3.51 8.12-6 1.5-1.73 2.2-3.48 2.2-5.42C22 6.64 17.52 3 12 3Z"/></svg>
+        個人LINEで相談する<span class="arr" aria-hidden="true">›</span>
+      </a>
     </div>
-    <p class="toast" id="copyToast" role="status">✓ LINE ID「hello-namisan」をコピーしました</p>
   </section>
 
   <!-- Share -->
