@@ -218,6 +218,11 @@
   .web-btn svg{width:21px;height:21px;flex:0 0 auto}
   .web-btn .arr{font-size:17px;line-height:1}
   .web-btn:focus-visible{outline:3px solid var(--gold-2);outline-offset:2px}
+  .web-work{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.7}
+  .web-work a{color:var(--gold);font-weight:700;text-decoration:none;letter-spacing:.03em;display:inline-flex;align-items:center;gap:6px;padding:6px 4px}
+  .web-work a:hover{text-decoration:underline;text-underline-offset:4px}
+  .web-work a:focus-visible{outline:3px solid var(--gold-2);outline-offset:2px;border-radius:6px}
+  .web-work .arr{font-size:15px;line-height:1}
 
   /* ---------- Activity / link rows ---------- */
   .rows{display:grid;gap:10px}
@@ -393,11 +398,11 @@
     <source src="assets/white-gold-dragon-intro.mp4" type="video/mp4" />
   </video>
   <div class="intro-ui" id="introUi">
-    <p class="intro-msg">タップすると、音と一緒に<br>龍が空高く昇っていきます</p>
-    <p class="intro-tap"><span class="tri" aria-hidden="true">▶</span>タップで再生</p>
-    <button class="intro-skiplink" id="introSkipLink" type="button">動画なしで名刺を見る ›</button>
+    <p class="intro-msg" data-i18n="introMsg">タップすると、音と一緒に<br>龍が空高く昇っていきます</p>
+    <p class="intro-tap"><span class="tri" aria-hidden="true">▶</span><span data-i18n="introTap">タップで再生</span></p>
+    <button class="intro-skiplink" id="introSkipLink" type="button" data-i18n="introSkipLink">動画なしで名刺を見る ›</button>
   </div>
-  <button class="intro-skip" id="introSkip" type="button" hidden>スキップ ›</button>
+  <button class="intro-skip" id="introSkip" type="button" hidden data-i18n="introSkip">スキップ ›</button>
 </div>
 
 <div class="wrap">
@@ -409,8 +414,6 @@
     <button type="button" class="lang-btn" data-lang="ko">한국어</button>
     <button type="button" class="lang-btn" data-lang="zh-CN">中文</button>
   </div>
-  <div id="google_translate_element" style="display:none" aria-hidden="true"></div>
-
   <!-- Hero -->
   <header class="hero">
     <svg class="hero-waves" viewBox="0 0 560 150" preserveAspectRatio="none" aria-hidden="true">
@@ -419,15 +422,15 @@
       <path d="M-10 100 C 110 44, 235 132, 375 80 S 535 22, 580 56" fill="none" stroke="#d9ab4a" stroke-width=".8" opacity=".35"/>
     </svg>
     <div class="hero-dragon">
-      <img src="assets/white-gold-dragon-hero.jpg" alt="天の光へ昇る、白と金の龍" width="1440" height="960" />
+      <img src="assets/white-gold-dragon-hero.jpg" alt="天の光へ昇る、白と金の龍" width="1440" height="960" data-i18n-alt="heroDragonAlt" />
     </div>
-    <p class="hero-catch">人と人をつなぎ、<br>幸運と笑顔の輪を広げる</p>
+    <p class="hero-catch" data-i18n="heroCatch">人と人をつなぎ、<br>幸運と笑顔の輪を広げる</p>
     <div class="avatar-wrap">
       <div class="avatar-ring">
-        <img class="avatar" src="assets/profile.jpg" alt="神吉弘子のプロフィール写真" />
+        <img class="avatar" src="assets/profile.jpg" alt="神吉弘子のプロフィール写真" data-i18n-alt="avatarAlt" />
       </div>
     </div>
-    <p class="role">祝福の案内人</p>
+    <p class="role" data-i18n="role">祝福の案内人</p>
     <h1 class="name">神吉 弘子</h1>
     <p class="romaji">Hiroko Kanki</p>
     <div class="producer">
@@ -435,32 +438,32 @@
       <span class="txt">Community Producer</span>
       <span class="dia" aria-hidden="true">◆</span><span class="rule"></span>
     </div>
-    <p class="hero-msg">出会ってくださって、ありがとうございます。<br><strong>幸運と笑顔の輪</strong>が、ここから広がりますように。</p>
+    <p class="hero-msg" data-i18n="heroMsg">出会ってくださって、ありがとうございます。<br><strong>幸運と笑顔の輪</strong>が、ここから広がりますように。</p>
   </header>
 
   <!-- Profile -->
   <section aria-labelledby="profile-h">
-    <div class="sec-head"><span class="dia" aria-hidden="true">◆</span><h2 id="profile-h">プロフィール</h2><span class="eng">Profile</span></div>
+    <div class="sec-head"><span class="dia" aria-hidden="true">◆</span><h2 id="profile-h" data-i18n="profileH">プロフィール</h2><span class="eng">Profile</span></div>
     <div class="card profile-card">
-      <p class="lead">出会ってくださって、ありがとうございます。<br>すべての出会いには、きっと意味がある。</p>
-      <p>人と人とのご縁を大切に、出会いから生まれる幸せや新しい可能性をつなぎ、幸運と笑顔の輪を広げていくことが私の喜びです。</p>
-      <p>癒やし・ウェルネス・地域コミュニティ・AIなど、さまざまな分野での活動を通じて、一人ひとりが自分らしく輝き、心豊かな未来へと歩んでいくきっかけづくりをしています。</p>
-      <p class="last">ご縁は、人生に訪れる大切な贈りもの。<br>あなたとの出会いが、新しい幸せの始まりとなりますように。<br>たくさんの祝福が、あなたに届きますように。</p>
-      <div class="profile-sign"><span>どうぞお気軽につながってください</span><b>神吉弘子</b></div>
+      <p class="lead" data-i18n="profileLead">出会ってくださって、ありがとうございます。<br>すべての出会いには、きっと意味がある。</p>
+      <p data-i18n="profileP2">人と人とのご縁を大切に、出会いから生まれる幸せや新しい可能性をつなぎ、幸運と笑顔の輪を広げていくことが私の喜びです。</p>
+      <p data-i18n="profileP3">癒やし・ウェルネス・地域コミュニティ・AIなど、さまざまな分野での活動を通じて、一人ひとりが自分らしく輝き、心豊かな未来へと歩んでいくきっかけづくりをしています。</p>
+      <p class="last" data-i18n="profileP4">ご縁は、人生に訪れる大切な贈りもの。<br>あなたとの出会いが、新しい幸せの始まりとなりますように。<br>たくさんの祝福が、あなたに届きますように。</p>
+      <div class="profile-sign"><span data-i18n="profileSignNote">どうぞお気軽につながってください</span><b data-i18n="profileSignName">神吉弘子</b></div>
     </div>
   </section>
 
   <!-- Connect -->
   <section aria-labelledby="connect-h">
-    <div class="sec-head"><span class="dia" aria-hidden="true">◆</span><h2 id="connect-h">つながる</h2><span class="eng">Connect</span></div>
+    <div class="sec-head"><span class="dia" aria-hidden="true">◆</span><h2 id="connect-h" data-i18n="connectH">つながる</h2><span class="eng">Connect</span></div>
     <div class="rows">
       <a class="row" href="https://line.me/R/ti/p/~hello-namisan" target="_blank" rel="noopener">
         <span class="ico green" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.48 3 2 6.64 2 11.13c0 4.02 3.55 7.38 8.33 7.97.32.07.76.22.88.5.1.24.06.62.03.87l-.14.85c-.04.26-.21 1.02.9.56 1.1-.47 5.95-3.51 8.12-6 1.5-1.73 2.2-3.48 2.2-5.42C22 6.64 17.52 3 12 3Z"/></svg>
         </span>
         <span class="row-main">
-          <span class="label">LINEで友だち追加</span>
-          <span class="sub">タップすると友だち追加画面が開きます ・ ID：hello-namisan</span>
+          <span class="label" data-i18n="lineAddLabel">LINEで友だち追加</span>
+          <span class="sub" data-i18n="lineAddSub">タップすると友だち追加画面が開きます ・ ID：hello-namisan</span>
         </span>
         <span class="arr" aria-hidden="true">›</span>
       </a>
@@ -470,10 +473,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
         </span>
         <span class="row-main">
-          <span class="label">公式LINE</span>
-          <span class="sub">お知らせ・ご案内はこちらから</span>
+          <span class="label" data-i18n="officialLineLabel">公式LINE</span>
+          <span class="sub" data-i18n="officialLineSub">お知らせ・ご案内はこちらから</span>
         </span>
-        <span class="tag-open">おすすめ</span>
+        <span class="tag-open" data-i18n="recommendTag">おすすめ</span>
         <span class="arr" aria-hidden="true">›</span>
       </a>
 
@@ -483,30 +486,30 @@
         </span>
         <span class="row-main">
           <span class="label">Instagram</span>
-          <span class="sub">@smilekanki__soulworks ・ 日々の活動を発信中</span>
+          <span class="sub" data-i18n="instagramSub">@smilekanki__soulworks ・ 日々の活動を発信中</span>
         </span>
         <span class="arr" aria-hidden="true">›</span>
       </a>
     </div>
 
     <div class="id-row">
-      <span class="id-text">LINE ID：<b>hello-namisan</b><br>LINEの「ID検索」からも追加できます</span>
-      <button class="copy-btn" id="copyBtn" type="button">IDをコピー</button>
+      <span class="id-text" data-i18n="idRowText">LINE ID：<b>hello-namisan</b><br>LINEの「ID検索」からも追加できます</span>
+      <button class="copy-btn" id="copyBtn" type="button" data-i18n="copyBtn">IDをコピー</button>
     </div>
-    <p class="toast" id="copyToast" role="status">✓ LINE ID「hello-namisan」をコピーしました</p>
+    <p class="toast" id="copyToast" role="status" data-i18n="copyToast">✓ LINE ID「hello-namisan」をコピーしました</p>
   </section>
 
   <!-- Activities -->
   <section aria-labelledby="act-h">
-    <div class="sec-head"><span class="dia" aria-hidden="true">◆</span><h2 id="act-h">活動紹介</h2><span class="eng">Activities</span></div>
+    <div class="sec-head"><span class="dia" aria-hidden="true">◆</span><h2 id="act-h" data-i18n="actH">活動紹介</h2><span class="eng">Activities</span></div>
     <div class="rows">
       <a class="row" href="https://lin.ee/YqDlmrG" target="_blank" rel="noopener">
         <span class="ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 13.6 9l5.5 1.6-5.5 1.6L12 17.7l-1.6-5.5L4.9 10.6 10.4 9 12 3.5Z"/><circle cx="12" cy="10.6" r="1.4" fill="currentColor" stroke="none"/></svg>
         </span>
         <span class="row-main">
-          <span class="label">ドラゴンマイスター</span>
-          <span class="sub">DRAGON SQUARE ・ 龍の活動はこちら</span>
+          <span class="label" data-i18n="dragonLabel">ドラゴンマイスター</span>
+          <span class="sub" data-i18n="dragonSub">DRAGON SQUARE ・ 龍の活動はこちら</span>
         </span>
         <span class="arr" aria-hidden="true">›</span>
       </a>
@@ -516,8 +519,8 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13c0-3.4-2.6-5.4-6.5-5.4 0 4 2.3 5.9 6.5 5.4Z"/><path d="M12 11c.2-3.2 2.4-5 6-5.2-.2 3.8-2.2 5.4-6 5.2Z"/></svg>
         </span>
         <span class="row-main">
-          <span class="label">麻とウェルネスの架け橋</span>
-          <span class="sub">ヘンプでつながるウェルネスライフ ・ Kannaway</span>
+          <span class="label" data-i18n="hempLabel">麻とウェルネスの架け橋</span>
+          <span class="sub" data-i18n="hempSub">ヘンプでつながるウェルネスライフ ・ Kannaway</span>
         </span>
         <span class="arr" aria-hidden="true">›</span>
       </a>
@@ -527,8 +530,8 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/><path d="M9.5 2.8v3M14.5 2.8v3M9.5 18.2v3M14.5 18.2v3M2.8 9.5h3M2.8 14.5h3M18.2 9.5h3M18.2 14.5h3"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>
         </span>
         <span class="row-main">
-          <span class="label">AI活用・未来創造ナビゲーター</span>
-          <span class="sub">AIと共に創る未来の案内 ・ AiNA</span>
+          <span class="label" data-i18n="aiLabel">AI活用・未来創造ナビゲーター</span>
+          <span class="sub" data-i18n="aiSub">AIと共に創る未来の案内 ・ AiNA</span>
         </span>
         <span class="arr" aria-hidden="true">›</span>
       </a>
@@ -538,8 +541,8 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.8 12 3.5l8.5 7.3"/><path d="M5.5 9.6V20.5h13V9.6"/><path d="M9.8 20.5v-5.6h4.4v5.6"/></svg>
         </span>
         <span class="row-main">
-          <span class="label">レンタルスペース GOODLUCK</span>
-          <span class="sub">space-goodluck.com ・ ご予約・詳細はこちら</span>
+          <span class="label" data-i18n="goodluckLabel">レンタルスペース GOODLUCK</span>
+          <span class="sub" data-i18n="goodluckSub">space-goodluck.com ・ ご予約・詳細はこちら</span>
         </span>
         <span class="arr" aria-hidden="true">›</span>
       </a>
@@ -549,8 +552,8 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.6c-1.1-2.1-1.1-4.2 0-6.3 1.1 2.1 1.1 4.2 0 6.3Z"/><path d="M12 20.6c-2.8-.4-4.8-1.8-6-4.3 2.8.4 4.8 1.8 6 4.3ZM12 20.6c2.8-.4 4.8-1.8 6-4.3-2.8.4-4.8 1.8-6 4.3Z"/><path d="M5.4 12.4C4.2 10.1 4.3 7.7 5.6 5.6c1.1 2.2 1.1 4.6-.2 6.8ZM18.6 12.4c1.2-2.3 1.1-4.7-.2-6.8-1.1 2.2-1.1 4.6.2 6.8Z"/></svg>
         </span>
         <span class="row-main">
-          <span class="label">トークセン岡山支部代表</span>
-          <span class="sub">タイ古式の癒やし ・ 公式LINEへ</span>
+          <span class="label" data-i18n="toksenLabel">トークセン岡山支部代表</span>
+          <span class="sub" data-i18n="toksenSub">タイ古式の癒やし ・ 公式LINEへ</span>
         </span>
         <span class="arr" aria-hidden="true">›</span>
       </a>
@@ -560,8 +563,8 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11.8V7.2a1.5 1.5 0 0 1 3 0V5.4a1.5 1.5 0 0 1 3 0V4.8a1.5 1.5 0 0 1 3 0v6"/><path d="M16 10.2a1.5 1.5 0 0 1 3 .5c-.1 4.4-2.6 8.3-7.1 8.3-3.7 0-5.4-1.9-7.2-4.8-.6-1-1.1-2-1.5-2.9-.3-.8.1-1.6.9-1.8.6-.1 1.2.2 1.6.7l1 1.6"/></svg>
         </span>
         <span class="row-main">
-          <span class="label">レイキヒーラー</span>
-          <span class="sub">手のぬくもりで、心と体を整える癒やし</span>
+          <span class="label" data-i18n="reikiLabel">レイキヒーラー</span>
+          <span class="sub" data-i18n="reikiSub">手のぬくもりで、心と体を整える癒やし</span>
         </span>
       </div>
 
@@ -570,8 +573,8 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="9.5" r="5.8"/><path d="M13.6 13.6 20 20"/><circle cx="17.8" cy="6.4" r="1.7"/></svg>
         </span>
         <span class="row-main">
-          <span class="label">社会人卓球クラブ ナミーズ代表</span>
-          <span class="sub">地域で楽しむ卓球コミュニティ</span>
+          <span class="label" data-i18n="namiesLabel">社会人卓球クラブ ナミーズ代表</span>
+          <span class="sub" data-i18n="namiesSub">地域で楽しむ卓球コミュニティ</span>
         </span>
       </div>
     </div>
@@ -582,68 +585,71 @@
     <div class="dragon-panel">
       <p class="dragon-kicker">― DRAGON ―</p>
       <div class="dragon-logo">
-        <img src="assets/dragon.jpg" alt="DRAGON SQUARE のロゴ" />
+        <img src="assets/dragon.jpg" alt="DRAGON SQUARE のロゴ" data-i18n-alt="dragonLogoAlt" />
       </div>
-      <h2 class="dragon-title" id="dragon-h">龍とともに、幸運を運ぶ</h2>
-      <p class="dragon-text">ドラゴンマイスターとして、龍のエネルギーとともに人と人をつなぎ、幸運と笑顔の輪を広げる活動をしています。</p>
+      <h2 class="dragon-title" id="dragon-h" data-i18n="dragonTitle">龍とともに、幸運を運ぶ</h2>
+      <p class="dragon-text" data-i18n="dragonText">ドラゴンマイスターとして、龍のエネルギーとともに人と人をつなぎ、幸運と笑顔の輪を広げる活動をしています。</p>
       <a class="dragon-btn" href="https://lin.ee/YqDlmrG" target="_blank" rel="noopener">
-        ドラゴンマイスターの公式LINE<span class="arr" aria-hidden="true">›</span>
+        <span data-i18n="dragonBtn">ドラゴンマイスターの公式LINE</span><span class="arr" aria-hidden="true">›</span>
       </a>
     </div>
   </section>
 
   <!-- Web design request -->
   <section aria-labelledby="web-h">
-    <div class="sec-head"><span class="dia" aria-hidden="true">◆</span><h2 id="web-h">制作のご依頼</h2><span class="eng">Web Design</span></div>
+    <div class="sec-head"><span class="dia" aria-hidden="true">◆</span><h2 id="web-h" data-i18n="webH">制作のご依頼</h2><span class="eng">Web Design</span></div>
     <div class="card web-card">
-      <p class="web-lead">LP、HP制作のご依頼はこちら</p>
-      <p class="web-text">ホームページやLPの制作は、個人LINEからお気軽にご相談ください。</p>
+      <p class="web-lead" data-i18n="webLead">LP、HP制作のご依頼はこちら</p>
+      <p class="web-text" data-i18n="webText">ホームページやLPの制作は、個人LINEからお気軽にご相談ください。</p>
       <a class="web-btn" href="https://line.me/R/ti/p/~hello-namisan" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.64 2 11.13c0 4.02 3.55 7.38 8.33 7.97.32.07.76.22.88.5.1.24.06.62.03.87l-.14.85c-.04.26-.21 1.02.9.56 1.1-.47 5.95-3.51 8.12-6 1.5-1.73 2.2-3.48 2.2-5.42C22 6.64 17.52 3 12 3Z"/></svg>
-        個人LINEで相談する<span class="arr" aria-hidden="true">›</span>
+        <span data-i18n="webBtn">個人LINEで相談する</span><span class="arr" aria-hidden="true">›</span>
       </a>
+      <p class="web-work">
+        <a href="https://kanki1214.github.io/ryutai-futomani/" target="_blank" rel="noopener"><span data-i18n="webWork">制作実績：龍体フトマニ書の会 公式ホームページ</span><span class="arr" aria-hidden="true">›</span></a>
+      </p>
     </div>
   </section>
 
   <!-- Share -->
   <section aria-labelledby="share-h">
-    <div class="sec-head"><span class="dia" aria-hidden="true">◆</span><h2 id="share-h">この名刺を渡す</h2><span class="eng">Share</span></div>
+    <div class="sec-head"><span class="dia" aria-hidden="true">◆</span><h2 id="share-h" data-i18n="shareH">この名刺を渡す</h2><span class="eng">Share</span></div>
     <button class="share-btn" id="shareBtn" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.5"/><path d="m8 6.8 4-4 4 4"/><path d="M5 12.5v6A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-6"/></svg>
-      この名刺を共有する
+      <span data-i18n="shareBtn">この名刺を共有する</span>
     </button>
-    <p class="save-note">iPhone同士なら、共有メニューの「AirDrop」で相手のスマホにそのまま送れます</p>
-    <p class="toast" id="shareToast" role="status">✓ 名刺のURLをコピーしました。相手に貼って送ってください</p>
+    <p class="save-note" data-i18n="shareNote">iPhone同士なら、共有メニューの「AirDrop」で相手のスマホにそのまま送れます</p>
+    <p class="toast" id="shareToast" role="status" data-i18n="shareToast">✓ 名刺のURLをコピーしました。相手に貼って送ってください</p>
   </section>
 
   <!-- Save contact -->
   <section aria-labelledby="save-h">
-    <div class="sec-head"><span class="dia" aria-hidden="true">◆</span><h2 id="save-h">連絡先に保存</h2><span class="eng">Save</span></div>
+    <div class="sec-head"><span class="dia" aria-hidden="true">◆</span><h2 id="save-h" data-i18n="saveH">連絡先に保存</h2><span class="eng">Save</span></div>
     <a class="save-btn" href="https://kanki1214.github.io/kanki-card/kanki.vcf">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11"/><path d="m7.2 10.2 4.8 4.8 4.8-4.8"/><path d="M4 19.5h16"/></svg>
-      連絡先を保存する
+      <span data-i18n="saveBtn">連絡先を保存する</span>
     </a>
-    <p class="save-note">Safariでこのページを開いているときに使えます。タップすると連絡先の追加画面が開きます</p>
-    <p class="save-note">※ LINEでは連絡先ファイルが開けません。相手に渡すときは、上の「この名刺を共有する」から名刺のリンクを送るのが確実です</p>
+    <p class="save-note" data-i18n="saveNote1">Safariでこのページを開いているときに使えます。タップすると連絡先の追加画面が開きます</p>
+    <p class="save-note" data-i18n="saveNote2">※ LINEでは連絡先ファイルが開けません。相手に渡すときは、上の「この名刺を共有する」から名刺のリンクを送るのが確実です</p>
   </section>
 
   <!-- Contact QR -->
   <section aria-labelledby="qr-h">
-    <div class="sec-head"><span class="dia" aria-hidden="true">◆</span><h2 id="qr-h">連絡先QRコード</h2><span class="eng">QR Code</span></div>
+    <div class="sec-head"><span class="dia" aria-hidden="true">◆</span><h2 id="qr-h" data-i18n="qrH">連絡先QRコード</h2><span class="eng">QR Code</span></div>
     <div class="card qr-card">
-      <p>カメラで読み取ると、<b>連絡先がそのままスマホに入ります</b></p>
+      <p data-i18n="qrText">カメラで読み取ると、<b>連絡先がそのままスマホに入ります</b></p>
       <div class="qr-frame">
-        <img src="assets/qr-vcard.png" alt="神吉弘子の連絡先（vCard）が入ったQRコード" width="600" height="600" />
+        <img src="assets/qr-vcard.png" alt="神吉弘子の連絡先（vCard）が入ったQRコード" width="600" height="600" data-i18n-alt="qrAlt" />
       </div>
-      <p class="qr-note">相手の方のスマホのカメラで読み取ってもらうと、ダウンロードなしで連絡先の追加画面が開きます</p>
+      <p class="qr-note" data-i18n="qrNote">相手の方のスマホのカメラで読み取ってもらうと、ダウンロードなしで連絡先の追加画面が開きます</p>
     </div>
   </section>
 
   <footer>
     <p class="footer-dream">Dream · Create · Happiness</p>
     <div class="footer-line"></div>
-    <p class="thanks">出会いに、感謝を込めて</p>
-    <p class="small">神吉弘子（HIROKO KANKI）<br>祝福の案内人 ／ Community Producer</p>
+    <p class="thanks" data-i18n="footerThanks">出会いに、感謝を込めて</p>
+    <p class="small" data-i18n="footerSmall">神吉弘子（HIROKO KANKI）<br>祝福の案内人 ／ Community Producer</p>
   </footer>
 
 </div>
@@ -708,6 +714,13 @@
   var shareBtn = document.getElementById('shareBtn');
   var shareToast = document.getElementById('shareToast');
 
+  /* 現在の表示言語の文言を返す（多言語スクリプトが後から定義する辞書を参照） */
+  function tt(key, fallback){
+    var d = window.CardI18n;
+    if (d && d.strings && d.strings[key]) return d.strings[key];
+    return fallback;
+  }
+
   /* 名刺の正式な公開URL（共有・コピーは常にこちらを使う） */
   var CARD_URL = 'https://kanki1214.github.io/kanki-card/';
 
@@ -734,7 +747,7 @@
 
   copyBtn.addEventListener('click', function(){
     var id = 'hello-namisan';
-    function done(){ showToast(copyToast); copyBtn.textContent = 'コピーしました ✓'; setTimeout(function(){ copyBtn.textContent='IDをコピー'; }, 2200); }
+    function done(){ showToast(copyToast); copyBtn.textContent = tt('copyBtnDone', 'コピーしました ✓'); setTimeout(function(){ copyBtn.textContent = tt('copyBtn', 'IDをコピー'); }, 2200); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(id).then(done).catch(function(){ fallback(); });
     } else { fallback(); }
@@ -749,13 +762,13 @@
 
   shareBtn.addEventListener('click', function(){
     var shareData = {
-      title: '神吉弘子 デジタル名刺',
-      text: '神吉弘子（祝福の案内人／Community Producer）のデジタル名刺です。',
+      title: tt('shareTitle', '神吉弘子 デジタル名刺'),
+      text: tt('shareText', '神吉弘子（祝福の案内人／Community Producer）のデジタル名刺です。'),
       url: CARD_URL
     };
     function copyFallback(){
       copyText(CARD_URL, function(){
-        showToast(shareToast, '✓ 名刺のURLをコピーしました。相手に貼って送ってください');
+        showToast(shareToast, tt('shareToast', '✓ 名刺のURLをコピーしました。相手に貼って送ってください'));
       });
     }
     if (navigator.share && (!navigator.canShare || navigator.canShare(shareData))) {
@@ -770,69 +783,343 @@
 })();
 </script>
 <script>
-/* ---------- 多言語切り替え（googtransクッキー＋再読み込み方式） ---------- */
-/* ボタンを押したら対象言語の googtrans クッキーを設定してページを再読み込みする。
-   読み込み時にGoogle翻訳ウィジェットがクッキーを読んで翻訳を適用するので確実に切り替わる。 */
-window.googleTranslateElementInit = function(){
-  new google.translate.TranslateElement({
-    pageLanguage: 'ja',
-    includedLanguages: 'en,ko,zh-CN,ja',
-    autoDisplay: false
-  }, 'google_translate_element');
-};
+/* ---------- 多言語切り替え（内蔵の翻訳辞書でその場で切り替え） ---------- */
+/* 機械翻訳ではなく、各言語で自然に読めるよう整えた翻訳文をあらかじめ用意し、
+   ボタンを押すと再読み込みなしで全文を切り替える。選択した言語はクッキーに残す。 */
 (function(){
-  var langBtns = document.querySelectorAll('.lang-btn');
-  if (!langBtns.length) return;
+  var I18N = {
+    ja: {
+      pageTitle: 'デジタル名刺 神吉弘子',
+      introMsg: 'タップすると、音と一緒に<br>龍が空高く昇っていきます',
+      introTap: 'タップで再生',
+      introSkipLink: '動画なしで名刺を見る ›',
+      introSkip: 'スキップ ›',
+      heroCatch: '人と人をつなぎ、<br>幸運と笑顔の輪を広げる',
+      heroDragonAlt: '天の光へ昇る、白と金の龍',
+      avatarAlt: '神吉弘子のプロフィール写真',
+      role: '祝福の案内人',
+      heroMsg: '出会ってくださって、ありがとうございます。<br><strong>幸運と笑顔の輪</strong>が、ここから広がりますように。',
+      profileH: 'プロフィール',
+      profileLead: '出会ってくださって、ありがとうございます。<br>すべての出会いには、きっと意味がある。',
+      profileP2: '人と人とのご縁を大切に、出会いから生まれる幸せや新しい可能性をつなぎ、幸運と笑顔の輪を広げていくことが私の喜びです。',
+      profileP3: '癒やし・ウェルネス・地域コミュニティ・AIなど、さまざまな分野での活動を通じて、一人ひとりが自分らしく輝き、心豊かな未来へと歩んでいくきっかけづくりをしています。',
+      profileP4: 'ご縁は、人生に訪れる大切な贈りもの。<br>あなたとの出会いが、新しい幸せの始まりとなりますように。<br>たくさんの祝福が、あなたに届きますように。',
+      profileSignNote: 'どうぞお気軽につながってください',
+      profileSignName: '神吉弘子',
+      connectH: 'つながる',
+      lineAddLabel: 'LINEで友だち追加',
+      lineAddSub: 'タップすると友だち追加画面が開きます ・ ID：hello-namisan',
+      officialLineLabel: '公式LINE',
+      officialLineSub: 'お知らせ・ご案内はこちらから',
+      recommendTag: 'おすすめ',
+      instagramSub: '@smilekanki__soulworks ・ 日々の活動を発信中',
+      idRowText: 'LINE ID：<b>hello-namisan</b><br>LINEの「ID検索」からも追加できます',
+      copyBtn: 'IDをコピー',
+      copyBtnDone: 'コピーしました ✓',
+      copyToast: '✓ LINE ID「hello-namisan」をコピーしました',
+      actH: '活動紹介',
+      dragonLabel: 'ドラゴンマイスター',
+      dragonSub: 'DRAGON SQUARE ・ 龍の活動はこちら',
+      hempLabel: '麻とウェルネスの架け橋',
+      hempSub: 'ヘンプでつながるウェルネスライフ ・ Kannaway',
+      aiLabel: 'AI活用・未来創造ナビゲーター',
+      aiSub: 'AIと共に創る未来の案内 ・ AiNA',
+      goodluckLabel: 'レンタルスペース GOODLUCK',
+      goodluckSub: 'space-goodluck.com ・ ご予約・詳細はこちら',
+      toksenLabel: 'トークセン岡山支部代表',
+      toksenSub: 'タイ古式の癒やし ・ 公式LINEへ',
+      reikiLabel: 'レイキヒーラー',
+      reikiSub: '手のぬくもりで、心と体を整える癒やし',
+      namiesLabel: '社会人卓球クラブ ナミーズ代表',
+      namiesSub: '地域で楽しむ卓球コミュニティ',
+      dragonLogoAlt: 'DRAGON SQUARE のロゴ',
+      dragonTitle: '龍とともに、幸運を運ぶ',
+      dragonText: 'ドラゴンマイスターとして、龍のエネルギーとともに人と人をつなぎ、幸運と笑顔の輪を広げる活動をしています。',
+      dragonBtn: 'ドラゴンマイスターの公式LINE',
+      webH: '制作のご依頼',
+      webLead: 'LP、HP制作のご依頼はこちら',
+      webText: 'ホームページやLPの制作は、個人LINEからお気軽にご相談ください。',
+      webBtn: '個人LINEで相談する',
+      webWork: '制作実績：龍体フトマニ書の会 公式ホームページ',
+      shareH: 'この名刺を渡す',
+      shareBtn: 'この名刺を共有する',
+      shareNote: 'iPhone同士なら、共有メニューの「AirDrop」で相手のスマホにそのまま送れます',
+      shareToast: '✓ 名刺のURLをコピーしました。相手に貼って送ってください',
+      shareTitle: '神吉弘子 デジタル名刺',
+      shareText: '神吉弘子（祝福の案内人／Community Producer）のデジタル名刺です。',
+      saveH: '連絡先に保存',
+      saveBtn: '連絡先を保存する',
+      saveNote1: 'Safariでこのページを開いているときに使えます。タップすると連絡先の追加画面が開きます',
+      saveNote2: '※ LINEでは連絡先ファイルが開けません。相手に渡すときは、上の「この名刺を共有する」から名刺のリンクを送るのが確実です',
+      qrH: '連絡先QRコード',
+      qrText: 'カメラで読み取ると、<b>連絡先がそのままスマホに入ります</b>',
+      qrAlt: '神吉弘子の連絡先（vCard）が入ったQRコード',
+      qrNote: '相手の方のスマホのカメラで読み取ってもらうと、ダウンロードなしで連絡先の追加画面が開きます',
+      footerThanks: '出会いに、感謝を込めて',
+      footerSmall: '神吉弘子（HIROKO KANKI）<br>祝福の案内人 ／ Community Producer'
+    },
+    en: {
+      pageTitle: 'Hiroko Kanki | Digital Business Card',
+      introMsg: 'Tap, and the dragon will soar high<br>into the sky — with sound',
+      introTap: 'Tap to Play',
+      introSkipLink: 'View the card without the video ›',
+      introSkip: 'Skip ›',
+      heroCatch: 'Connecting people, and widening<br>the circle of good fortune and smiles',
+      heroDragonAlt: 'A white and gold dragon rising toward the light of the heavens',
+      avatarAlt: 'Profile photo of Hiroko Kanki',
+      role: 'Guide of Blessings',
+      heroMsg: 'Thank you for finding your way here.<br>May a circle of <strong>good fortune and smiles</strong> grow from this meeting.',
+      profileH: 'Profile',
+      profileLead: 'Thank you for connecting with me.<br>I believe every encounter happens for a reason.',
+      profileP2: 'I treasure every connection I make. My joy is in bringing together the happiness and new possibilities that each meeting creates, and in widening the circle of good fortune and smiles.',
+      profileP3: 'Through my work across healing, wellness, local community, and AI, I create opportunities for each person to shine in their own way and take a step toward a richer, more fulfilling future.',
+      profileP4: 'Every connection is a precious gift in life.<br>May meeting you be the beginning of new happiness,<br>and may abundant blessings come your way.',
+      profileSignNote: 'Please feel free to connect with me',
+      profileSignName: 'Hiroko Kanki',
+      connectH: 'Connect',
+      lineAddLabel: 'Add Me on LINE',
+      lineAddSub: 'Tap to open the add-friend screen · ID: hello-namisan',
+      officialLineLabel: 'Official LINE',
+      officialLineSub: 'News and updates are shared here',
+      recommendTag: 'Recommended',
+      instagramSub: '@smilekanki__soulworks · Sharing my day-to-day activities',
+      idRowText: 'LINE ID: <b>hello-namisan</b><br>You can also add me from “ID Search” in LINE',
+      copyBtn: 'Copy ID',
+      copyBtnDone: 'Copied ✓',
+      copyToast: '✓ LINE ID “hello-namisan” copied',
+      actH: 'Activities',
+      dragonLabel: 'Dragon Meister',
+      dragonSub: 'DRAGON SQUARE · Discover my dragon activities',
+      hempLabel: 'A Bridge Between Hemp and Wellness',
+      hempSub: 'A wellness life connected through hemp · Kannaway',
+      aiLabel: 'AI & Future-Creation Navigator',
+      aiSub: 'Guiding you toward a future created together with AI · AiNA',
+      goodluckLabel: 'Rental Space GOODLUCK',
+      goodluckSub: 'space-goodluck.com · Bookings and details here',
+      toksenLabel: 'Head of the Tok Sen Okayama Branch',
+      toksenSub: 'Traditional Thai healing · Visit the official LINE',
+      reikiLabel: 'Reiki Healer',
+      reikiSub: 'Healing that settles mind and body through the warmth of hands',
+      namiesLabel: 'Representative of Namie’s Table Tennis Club',
+      namiesSub: 'A community table tennis club for adults',
+      dragonLogoAlt: 'DRAGON SQUARE logo',
+      dragonTitle: 'With the Dragon, Carrying Good Fortune',
+      dragonText: 'As a Dragon Meister, I draw on the energy of the dragon to connect people with one another and widen the circle of good fortune and smiles.',
+      dragonBtn: 'Dragon Meister Official LINE',
+      webH: 'Website Requests',
+      webLead: 'Website & Landing Page Requests Welcome Here',
+      webText: 'Thinking of a new website or landing page? Feel free to reach out on my personal LINE.',
+      webBtn: 'Message Me on LINE',
+      webWork: 'Portfolio: The Ryutai Futomani Association — Official Website',
+      shareH: 'Pass This Card On',
+      shareBtn: 'Share This Card',
+      shareNote: 'Between iPhones, you can send it straight to the other person’s phone with AirDrop from the share menu',
+      shareToast: '✓ Card link copied — paste it and send it to them',
+      shareTitle: 'Hiroko Kanki — Digital Business Card',
+      shareText: 'The digital business card of Hiroko Kanki, Guide of Blessings / Community Producer.',
+      saveH: 'Save Contact',
+      saveBtn: 'Save Contact',
+      saveNote1: 'Available when this page is open in Safari. Tap to open the add-contact screen',
+      saveNote2: 'Note: contact files cannot be opened inside LINE. To hand this card to someone, sending the card link from “Share This Card” above is the surest way',
+      qrH: 'Contact QR Code',
+      qrText: 'Scan it with a camera, and <b>my contact is saved straight to the phone</b>',
+      qrAlt: 'QR code containing Hiroko Kanki’s contact (vCard)',
+      qrNote: 'Have the other person scan it with their phone camera — the add-contact screen opens, no download needed',
+      footerThanks: 'With Gratitude for This Encounter',
+      footerSmall: 'HIROKO KANKI<br>Guide of Blessings / Community Producer'
+    },
+    ko: {
+      pageTitle: '칸키 히로코 | 디지털 명함',
+      introMsg: '탭하면 소리와 함께<br>용이 하늘 높이 날아오릅니다',
+      introTap: '탭하여 재생',
+      introSkipLink: '영상 없이 명함 보기 ›',
+      introSkip: '건너뛰기 ›',
+      heroCatch: '사람과 사람을 잇고,<br>행운과 미소의 고리를 넓혀 갑니다',
+      heroDragonAlt: '하늘의 빛을 향해 날아오르는, 흰색과 금색의 용',
+      avatarAlt: '칸키 히로코의 프로필 사진',
+      role: '축복의 안내자',
+      heroMsg: '이렇게 만나 주셔서 감사합니다.<br>이 만남에서부터 <strong>행운과 미소의 고리</strong>가 넓어지기를 바랍니다.',
+      profileH: '프로필',
+      profileLead: '만나 주셔서 감사합니다.<br>모든 만남에는 분명한 의미가 있다고 믿습니다.',
+      profileP2: '사람과 사람의 인연을 소중히 여기며, 만남에서 태어나는 행복과 새로운 가능성을 이어 가고, 행운과 미소의 고리를 넓혀 가는 것이 저의 기쁨입니다.',
+      profileP3: '힐링, 웰니스, 지역 커뮤니티, AI 등 다양한 분야에서의 활동을 통해, 한 분 한 분이 자기답게 빛나며 마음 풍요로운 미래를 향해 걸어갈 수 있는 계기를 만들고 있습니다.',
+      profileP4: '인연은 인생에 찾아오는 소중한 선물입니다.<br>당신과의 만남이 새로운 행복의 시작이 되기를,<br>수많은 축복이 당신에게 닿기를 바랍니다.',
+      profileSignNote: '편하게 연락 주세요',
+      profileSignName: '칸키 히로코',
+      connectH: '연결하기',
+      lineAddLabel: 'LINE 친구 추가',
+      lineAddSub: '탭하면 친구 추가 화면이 열립니다 · ID: hello-namisan',
+      officialLineLabel: '공식 LINE',
+      officialLineSub: '소식과 안내는 이곳에서 전해 드립니다',
+      recommendTag: '추천',
+      instagramSub: '@smilekanki__soulworks · 일상의 활동을 전하고 있습니다',
+      idRowText: 'LINE ID: <b>hello-namisan</b><br>LINE의 ‘ID 검색’에서도 추가할 수 있습니다',
+      copyBtn: 'ID 복사',
+      copyBtnDone: '복사 완료 ✓',
+      copyToast: '✓ LINE ID ‘hello-namisan’이 복사되었습니다',
+      actH: '활동 소개',
+      dragonLabel: '드래곤 마이스터',
+      dragonSub: 'DRAGON SQUARE · 용과 함께하는 활동은 이곳에서',
+      hempLabel: '헴프와 웰니스를 잇는 다리',
+      hempSub: '헴프로 이어지는 웰니스 라이프 · Kannaway',
+      aiLabel: 'AI 활용 · 미래 창조 내비게이터',
+      aiSub: 'AI와 함께 만들어 가는 미래로 안내합니다 · AiNA',
+      goodluckLabel: '렌탈 스페이스 GOODLUCK',
+      goodluckSub: 'space-goodluck.com · 예약과 자세한 내용은 이곳에서',
+      toksenLabel: '똑센 오카야마 지부 대표',
+      toksenSub: '태국 전통 힐링 · 공식 LINE으로',
+      reikiLabel: '레이키 힐러',
+      reikiSub: '손의 온기로 마음과 몸을 편안하게 하는 힐링',
+      namiesLabel: '사회인 탁구 클럽 나미즈 대표',
+      namiesSub: '지역에서 함께 즐기는 탁구 커뮤니티',
+      dragonLogoAlt: 'DRAGON SQUARE 로고',
+      dragonTitle: '용과 함께, 행운을 전합니다',
+      dragonText: '드래곤 마이스터로서 용의 에너지와 함께 사람과 사람을 이어, 행운과 미소의 고리를 넓히는 활동을 하고 있습니다.',
+      dragonBtn: '드래곤 마이스터 공식 LINE',
+      webH: '제작 의뢰',
+      webLead: 'LP · 홈페이지 제작 의뢰는 이곳으로',
+      webText: '홈페이지나 LP 제작은 개인 LINE으로 편하게 상담해 주세요.',
+      webBtn: '개인 LINE으로 상담하기',
+      webWork: '제작 실적: 류타이 후토마니서회 공식 홈페이지',
+      shareH: '이 명함 전하기',
+      shareBtn: '이 명함 공유하기',
+      shareNote: '아이폰끼리는 공유 메뉴의 ‘AirDrop’으로 상대방의 휴대폰에 바로 보낼 수 있습니다',
+      shareToast: '✓ 명함 링크가 복사되었습니다. 상대방에게 붙여넣어 보내 주세요',
+      shareTitle: '칸키 히로코 디지털 명함',
+      shareText: '칸키 히로코(축복의 안내자 / Community Producer)의 디지털 명함입니다.',
+      saveH: '연락처 저장',
+      saveBtn: '연락처 저장하기',
+      saveNote1: 'Safari에서 이 페이지를 열고 있을 때 사용할 수 있습니다. 탭하면 연락처 추가 화면이 열립니다',
+      saveNote2: '※ LINE에서는 연락처 파일을 열 수 없습니다. 상대방에게 전할 때는 위의 ‘이 명함 공유하기’에서 명함 링크를 보내는 것이 확실합니다',
+      qrH: '연락처 QR 코드',
+      qrText: '카메라로 스캔하면 <b>연락처가 바로 휴대폰에 저장됩니다</b>',
+      qrAlt: '칸키 히로코의 연락처(vCard)가 담긴 QR 코드',
+      qrNote: '상대방 휴대폰의 카메라로 스캔하면, 다운로드 없이 연락처 추가 화면이 열립니다',
+      footerThanks: '이 만남에 감사를 담아',
+      footerSmall: '칸키 히로코 (HIROKO KANKI)<br>축복의 안내자 / Community Producer'
+    },
+    'zh-CN': {
+      pageTitle: '神吉弘子 | 数字名片',
+      introMsg: '点击后，龙将伴着声音<br>高高飞向天空',
+      introTap: '点击播放',
+      introSkipLink: '不看视频，直接查看名片 ›',
+      introSkip: '跳过 ›',
+      heroCatch: '连接人与人，<br>让幸运与笑容的圈子不断扩大',
+      heroDragonAlt: '向着天光升起的白金之龙',
+      avatarAlt: '神吉弘子的个人照片',
+      role: '祝福的引路人',
+      heroMsg: '感谢与您相遇。<br>愿<strong>幸运与笑容的圈子</strong>，从这里开始不断扩大。',
+      profileH: '个人简介',
+      profileLead: '感谢与您相遇。<br>我相信，每一次相遇都有它的意义。',
+      profileP2: '我珍惜人与人之间的缘分，将相遇所带来的幸福与新的可能连接起来，让幸运与笑容的圈子不断扩大——这正是我的喜悦所在。',
+      profileP3: '通过疗愈、健康养生、社区社群、人工智能等多个领域的活动，我致力于创造契机，让每一个人都能活出自我、绽放光彩，迈向内心丰盈的未来。',
+      profileP4: '缘分，是人生中珍贵的礼物。<br>愿与您的相遇，成为新幸福的开始；<br>愿满满的祝福，送达您的身边。',
+      profileSignNote: '欢迎随时与我联系',
+      profileSignName: '神吉弘子',
+      connectH: '与我联系',
+      lineAddLabel: '添加 LINE 好友',
+      lineAddSub: '点击即可打开添加好友页面 · ID：hello-namisan',
+      officialLineLabel: '官方 LINE',
+      officialLineSub: '最新消息与通知将通过这里发布',
+      recommendTag: '推荐',
+      instagramSub: '@smilekanki__soulworks · 分享日常活动动态',
+      idRowText: 'LINE ID：<b>hello-namisan</b><br>也可以在 LINE 中通过「ID 搜索」添加',
+      copyBtn: '复制 ID',
+      copyBtnDone: '已复制 ✓',
+      copyToast: '✓ 已复制 LINE ID「hello-namisan」',
+      actH: '活动介绍',
+      dragonLabel: 'Dragon Meister（龙大师）',
+      dragonSub: 'DRAGON SQUARE · 有关龙的活动请看这里',
+      hempLabel: '连接汉麻与健康的桥梁',
+      hempSub: '以汉麻相连的健康生活 · Kannaway',
+      aiLabel: 'AI 应用 · 未来创造领航员',
+      aiSub: '引领您走向与 AI 共同创造的未来 · AiNA',
+      goodluckLabel: '租赁空间 GOODLUCK',
+      goodluckSub: 'space-goodluck.com · 预约与详情请看这里',
+      toksenLabel: 'Tok Sen 冈山支部代表',
+      toksenSub: '泰式古法疗愈 · 前往官方 LINE',
+      reikiLabel: '灵气疗愈师',
+      reikiSub: '以双手的温度，安抚身心的疗愈',
+      namiesLabel: 'Namie’s 成人乒乓球俱乐部代表',
+      namiesSub: '在社区中共享乒乓乐趣的社群',
+      dragonLogoAlt: 'DRAGON SQUARE 标志',
+      dragonTitle: '与龙同行，传递幸运',
+      dragonText: '作为 Dragon Meister，我与龙的能量同行，连接人与人，开展让幸运与笑容的圈子不断扩大的活动。',
+      dragonBtn: 'Dragon Meister 官方 LINE',
+      webH: '制作委托',
+      webLead: 'LP、网站制作的委托请点这里',
+      webText: '如需制作网站或 LP，欢迎通过个人 LINE 随时咨询。',
+      webBtn: '通过个人 LINE 咨询',
+      webWork: '制作案例：龙体フトマニ书会官方网站',
+      shareH: '把这张名片送给他人',
+      shareBtn: '分享这张名片',
+      shareNote: '如果是 iPhone 之间，可以在分享菜单中用「隔空投送（AirDrop）」直接发送到对方的手机',
+      shareToast: '✓ 已复制名片链接，请粘贴后发送给对方',
+      shareTitle: '神吉弘子 数字名片',
+      shareText: '神吉弘子（祝福的引路人 / Community Producer）的数字名片。',
+      saveH: '保存联系人',
+      saveBtn: '保存联系人',
+      saveNote1: '在 Safari 中打开本页时可以使用。点击后将打开添加联系人页面',
+      saveNote2: '※ 在 LINE 中无法打开联系人文件。要把名片交给对方时，通过上方的「分享这张名片」发送名片链接最为稳妥',
+      qrH: '联系人二维码',
+      qrText: '用相机扫一扫，<b>联系人就会直接存入手机</b>',
+      qrAlt: '包含神吉弘子联系人（vCard）的二维码',
+      qrNote: '请对方用手机相机扫描，无需下载即可打开添加联系人页面',
+      footerThanks: '怀着对相遇的感激',
+      footerSmall: '神吉弘子（HIROKO KANKI）<br>祝福的引路人 / Community Producer'
+    }
+  };
 
-  function readGoogTrans(){
-    var m = document.cookie.match(/(?:^|;\s*)googtrans=([^;]*)/);
+  var langBtns = document.querySelectorAll('.lang-btn');
+  var current = 'ja';
+  window.CardI18n = { strings: I18N.ja, lang: 'ja' };
+
+  function readLangCookie(){
+    var m = document.cookie.match(/(?:^|;\s*)cardLang=([^;]*)/);
     if (!m) return '';
     try { return decodeURIComponent(m[1]); } catch(e){ return m[1]; }
   }
-  function writeGoogTrans(value, remove){
-    var exp = remove ? '; expires=Thu, 01 Jan 1970 00:00:00 GMT' : '; max-age=31536000';
-    document.cookie = 'googtrans=' + value + '; path=/' + exp;
-    /* 親ドメイン側に残っている場合にも届くよう、ドメイン指定でも書き込む */
-    var parts = location.hostname.split('.');
-    if (parts.length >= 2) {
-      document.cookie = 'googtrans=' + value + '; path=/' + exp + '; domain=.' + parts.slice(-2).join('.');
+  function writeLangCookie(lang){
+    if (lang === 'ja') {
+      document.cookie = 'cardLang=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+    } else {
+      document.cookie = 'cardLang=' + encodeURIComponent(lang) + '; path=/; max-age=31536000';
     }
   }
-  function currentLang(){
-    var v = readGoogTrans(); /* 例: /ja/en */
-    var p = v.split('/');
-    var target = (p.length >= 3 && p[2]) ? p[2] : '';
-    return target || 'ja';
+
+  function applyLang(lang){
+    if (!I18N[lang]) lang = 'ja';
+    current = lang;
+    var dict = I18N[lang];
+    window.CardI18n = { strings: dict, lang: lang };
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var key = el.getAttribute('data-i18n');
+      if (dict[key] != null) el.innerHTML = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function(el){
+      var key = el.getAttribute('data-i18n-alt');
+      if (dict[key] != null) el.setAttribute('alt', dict[key]);
+    });
+    if (dict.pageTitle) document.title = dict.pageTitle;
+    document.documentElement.lang = (lang === 'zh-CN') ? 'zh-Hans' : lang;
+    Array.prototype.forEach.call(langBtns, function(b){
+      b.classList.toggle('is-active', b.getAttribute('data-lang') === lang);
+    });
   }
 
-  /* 再読み込み後：クッキーから現在の言語を復元し、ボタンをアクティブ表示にする */
-  var cur = currentLang();
-  Array.prototype.forEach.call(langBtns, function(b){
-    b.classList.toggle('is-active', b.getAttribute('data-lang') === cur);
-  });
-  document.documentElement.lang = (cur === 'zh-CN') ? 'zh-Hans' : cur;
+  /* 前回選んだ言語があれば、その言語で表示する */
+  var saved = readLangCookie();
+  if (saved && I18N[saved] && saved !== 'ja') applyLang(saved);
 
   Array.prototype.forEach.call(langBtns, function(btn){
     btn.addEventListener('click', function(){
       var lang = btn.getAttribute('data-lang');
-      if (lang === currentLang()) return;
-      /* 押した瞬間のフィードバック */
-      Array.prototype.forEach.call(langBtns, function(b){ b.disabled = true; });
-      btn.classList.add('is-active');
-      btn.textContent = '翻訳中…';
-      /* 対象言語のクッキーを設定（日本語に戻すときはクッキーを削除） */
-      if (lang === 'ja') {
-        writeGoogTrans('', true);
-      } else {
-        writeGoogTrans('/ja/' + lang, false);
-      }
-      /* 再読み込み直後はオープニング動画を出さず、名刺をすぐ表示するための目印 */
-      try { sessionStorage.setItem('cardLangReload', '1'); } catch(e){}
-      setTimeout(function(){ location.reload(); }, 350);
+      if (lang === current) return;
+      writeLangCookie(lang);
+      applyLang(lang);
     });
   });
 })();
 </script>
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
